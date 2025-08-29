@@ -1,0 +1,198 @@
+import { useState } from "react"
+
+
+export default function JobApplication({ job, handleRemove, handleSave }) {
+    const [localJob, setLocalJob] = useState(job)
+    const [isEditing, setIsEditing] = useState(false)
+    const [missingFields, setMissingFields] = useState([])
+    const { company, position, location, status, duration, startDate, dateApplied, deadline, applicationLink, id } = localJob
+
+    function handleFieldChange(field, value) {
+        setLocalJob( {...localJob, [field]: value} )
+    }
+
+    const requiredTextFields = ["company", "position", "location"]
+
+    if (isEditing) {
+        return (
+            <div style={
+                {
+                    border: "black solid 1px"
+                }
+            }>
+                <div>
+                    <label htmlFor="company">Company*: </label>
+                    <input
+                        style={{
+                            borderColor: missingFields.includes("company") ? "red" : "none"
+                        }}
+                        type="text" 
+                        name="company" 
+                        id="company" 
+                        value={company} 
+                        onChange={(e) => handleFieldChange("company", e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="position">Position*: </label>
+                    <input
+                        style={{
+                            borderColor: missingFields.includes("position") ? "red" : "none"
+                        }}
+                        type="text" 
+                        name="position" 
+                        id="position" 
+                        value={position} 
+                        onChange={(e) => handleFieldChange("position", e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="location">Location*: </label>
+                    <input
+                        style={{
+                            borderColor: missingFields.includes("location") ? "red" : "none"
+                        }}
+                        type="text" 
+                        name="location" 
+                        id="location" 
+                        value={location} 
+                        onChange={(e) => handleFieldChange("location", e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="status">Status: </label>
+                    <select 
+                        name="status" 
+                        id="status" 
+                        value={status} 
+                        onChange={(e) => handleFieldChange("status", e.target.value)}
+                    >
+                        <option value="Applied">Applied</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Todo">Todo</option>
+                        <option value="Interviewing">Interviewing</option>
+                        <option value="Ghosted">Ghosted</option>
+                        <option value="Offer">Offer</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label htmlFor="duration">Duration: </label>
+                    <input 
+                        type="text" 
+                        name="duration" 
+                        id="duration" 
+                        value={ duration ?? "" } 
+                        onChange={(e) => handleFieldChange("duration", e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="startDate">Start Date:</label>
+                    <input 
+                        type="date" 
+                        name="startDate" 
+                        id="startDate" 
+                        value={ startDate ?? ""}
+                        onChange={(e) => handleFieldChange("startDate", e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="dateApplied">Date Applied:</label>
+                    <input 
+                        type="date" 
+                        name="dateApplied" 
+                        id="dateApplied" 
+                        value={ dateApplied ?? "" }
+                        onChange={(e) => handleFieldChange("dateApplied", e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="deadline">Application Deadline:</label>
+                    <input 
+                        type="date" 
+                        name="deadline" 
+                        id="deadline" 
+                        value={ deadline ?? ""}
+                        onChange={(e) => handleFieldChange("deadline", e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="link">Link: </label>
+                    <input 
+                        type="text" 
+                        name="link" 
+                        id="link" 
+                        value={ applicationLink ?? "" }
+                        onChange={(e) => handleFieldChange("applicationLink", e.target.value)}
+                    />
+                </div>
+
+                <p>* Indicates required fields.</p>
+
+                <button
+                    onClick={() => {
+                        let missing = []
+                        for (const field of requiredTextFields) {
+                            if (!localJob[field].trim())
+                                missing.push(field)
+                        }
+                        if (missing.length > 0) {
+                            setMissingFields(missing)
+                            return
+                        }
+
+                        setMissingFields([])
+                        setIsEditing(false)
+                        handleSave(localJob, id)
+                    }}
+                >
+                    Save
+                </button>
+
+                <button 
+                    onClick={() => {
+                        setIsEditing(false)
+                        setLocalJob(job)
+                    }}
+                >
+                    Cancel
+                </button>
+            </div>
+        )
+    } else {
+        return (
+            <div style={
+                {
+                    border: "black solid 1px"
+                }
+            }>
+                <div>
+                    <h3>{company}</h3>
+                    <span>{status}</span>
+                </div>
+
+                <div>
+                    <p>Position: {position}</p>
+                    <p>Location: {location}</p>
+                    <p>Start Date: {startDate ?? "N/A"}</p>
+                    <p>Duration: {duration ?? "N/A"}</p>
+                    <p>Application Deadline: {deadline ?? "N/A"}</p>
+                    <p>Date Applied: {dateApplied ?? "N/A"}</p>
+                    <p>Link: {applicationLink ?? "N/A"}</p>
+                </div>
+
+                <div>
+                    <button onClick={() => handleRemove(id)}>Remove</button>
+                    <button onClick={() => setIsEditing(true)}>Edit</button>
+                </div>
+            </div>
+        )
+    }
+}
