@@ -2,7 +2,7 @@ import { useState } from "react";
 import JobApplication from "./JobApplication";
 
 export default function JobList() {
-    const [isEditing, setIsAdding] = useState(false)
+    const [isEditing, setIsEditing] = useState(false)
     const [newJob, setNewJob] = useState({})
     const [jobs, setJobs] = useState([]) // use an initializer function later to retrieve from localStorage
 
@@ -18,11 +18,19 @@ export default function JobList() {
         setJobs(jobs.map( (job) => job.id === id ? editedJob : job ))
     }
 
+    function handleEditJob() {
+        setIsEditing(true)
+    }
+
+    function handleFinishEditJob() {
+        setIsEditing(false)
+    }
+
     return (
         <div>
             <div>
-                {jobs.map((job) => <JobApplication key={job.id} job={job} handleSave={handleSaveJob} handleRemove={handleRemoveJob}/>)}
-            </div>            
+                {jobs.map((job) => <JobApplication key={job.id} job={job} handleSave={handleSaveJob} handleRemove={handleRemoveJob} canEdit={!isEditing} handleEdit={handleEditJob} handleFinishEdit={handleFinishEditJob}/>)}
+            </div>        
 
             <div>
                 <button onClick={handleAddJob}>Add +</button>

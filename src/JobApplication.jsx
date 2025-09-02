@@ -1,7 +1,7 @@
 import { useState } from "react"
 
 
-export default function JobApplication({ job, handleRemove, handleSave }) {
+export default function JobApplication({ job, handleRemove, handleSave, canEdit, handleEdit, handleFinishEdit }) {
     const [localJob, setLocalJob] = useState(job)
     const [isEditing, setIsEditing] = useState(false)
     const [missingFields, setMissingFields] = useState([])
@@ -151,6 +151,7 @@ export default function JobApplication({ job, handleRemove, handleSave }) {
                         setMissingFields([])
                         setIsEditing(false)
                         handleSave(localJob, id)
+                        handleFinishEdit()
                     }}
                 >
                     Save
@@ -160,6 +161,7 @@ export default function JobApplication({ job, handleRemove, handleSave }) {
                     onClick={() => {
                         setIsEditing(false)
                         setLocalJob(job)
+                        handleFinishEdit()
                     }}
                 >
                     Cancel
@@ -190,7 +192,8 @@ export default function JobApplication({ job, handleRemove, handleSave }) {
 
                 <div>
                     <button onClick={() => handleRemove(id)}>Remove</button>
-                    <button onClick={() => setIsEditing(true)}>Edit</button>
+                    {canEdit && <button onClick={() => {setIsEditing(true)
+                        handleEdit()}}>Edit</button>}
                 </div>
             </div>
         )
