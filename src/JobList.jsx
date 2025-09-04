@@ -3,11 +3,48 @@ import JobApplication from "./JobApplication";
 
 export default function JobList() {
     const [editingId, setEditingId] = useState(null)
-    const [newJob, setNewJob] = useState({})
-    const [jobs, setJobs] = useState([]) // use an initializer function later to retrieve from localStorage
+    const [newJob, setNewJob] = useState(null)
+    const [jobs, setJobs] = useState([
+        {
+            company: "Google",
+            location: "San Francisco",
+            position: "Software Developer",
+            id: crypto.randomUUID()
+        },
+        {
+            company: "Microsoft",
+            position: "Frontend Developer",
+            location: "New York",
+            id: crypto.randomUUID()
+        }
+    ]) // use an initializer function later to retrieve from localStorage
 
     function handleAddJob() {
-        
+        let id = crypto.randomUUID()
+        setNewJob({
+            company: "",
+            position: "",
+            location: "",
+            status: "",
+            startDate: "",
+            duration: "",
+            dateApplied: "",
+            deadline: "",
+            applicationLink: "",
+            id: id
+        })
+        setEditingId(id)
+    }
+
+    function handleSaveNewJob(newJob) {
+        setJobs([...jobs, newJob])
+        setEditingId(null)
+        setNewJob(null)
+    }
+
+    function handleCancelNewJob() {
+        setEditingId(null)
+        setNewJob(null)
     }
 
     function handleRemoveJob(id) {
@@ -33,7 +70,18 @@ export default function JobList() {
                         finishEditing={() => setEditingId(null)}
                     />
                 ))}
-            </div>        
+            </div>
+
+            <div>
+                {newJob && <JobApplication
+                                job={newJob}
+                                isEditing={true}
+                                handleSave={handleSaveNewJob}
+                                finishEditing={() => {}}
+                                handleCancelNewJob={handleCancelNewJob}
+                            />
+                        }
+            </div>     
 
             <div>
                 {editingId === null && <button onClick={handleAddJob}>Add +</button>}
