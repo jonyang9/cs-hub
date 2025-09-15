@@ -25,7 +25,7 @@ export default function JobList() {
             company: "",
             position: "",
             location: "",
-            status: "",
+            status: "Applied",
             startDate: "",
             duration: "",
             dateApplied: "",
