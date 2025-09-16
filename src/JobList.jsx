@@ -9,12 +9,24 @@ export default function JobList() {
             company: "Google",
             location: "San Francisco",
             position: "Software Developer",
+            status: "Todo",
+            duration: "",
+            dateApplied: "",
+            deadline: "",
+            applicationLink: "",
+            startDate: "",
             id: crypto.randomUUID()
         },
         {
             company: "Microsoft",
             position: "Frontend Developer",
             location: "New York",
+            status: "Interviewing",
+            duration: "",
+            dateApplied: "",
+            deadline: "",
+            applicationLink: "",
+            startDate: "",
             id: crypto.randomUUID()
         }
     ]) // use an initializer function later to retrieve from localStorage

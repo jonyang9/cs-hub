@@ -12,6 +12,13 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
         setLocalJob( {...localJob, [field]: value} )
     }
 
+    function handleEmptyFieldValue(s) {
+        if (!s.trim()) {
+            return "N/A"
+        }
+        return s
+    }
+
     const requiredTextFields = ["company", "position", "location"]
 
     if (isEditing) {
@@ -86,7 +93,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                         type="text" 
                         name="duration" 
                         id="duration" 
-                        value={ duration ?? "" } 
+                        value={ duration } 
                         onChange={(e) => handleFieldChange("duration", e.target.value)}
                     />
                 </div>
@@ -97,7 +104,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                         type="date" 
                         name="startDate" 
                         id="startDate" 
-                        value={ startDate ?? ""}
+                        value={ startDate }
                         onChange={(e) => handleFieldChange("startDate", e.target.value)}
                     />
                 </div>
@@ -108,7 +115,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                         type="date" 
                         name="dateApplied" 
                         id="dateApplied" 
-                        value={ dateApplied ?? "" }
+                        value={ dateApplied }
                         onChange={(e) => handleFieldChange("dateApplied", e.target.value)}
                     />
                 </div>
@@ -119,7 +126,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                         type="date" 
                         name="deadline" 
                         id="deadline" 
-                        value={ deadline ?? ""}
+                        value={ deadline }
                         onChange={(e) => handleFieldChange("deadline", e.target.value)}
                     />
                 </div>
@@ -130,7 +137,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                         type="text" 
                         name="link" 
                         id="link" 
-                        value={ applicationLink ?? "" }
+                        value={ applicationLink }
                         onChange={(e) => handleFieldChange("applicationLink", e.target.value)}
                     />
                 </div>
@@ -187,17 +194,21 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                 <div>
                     <p>Position: {position}</p>
                     <p>Location: {location}</p>
-                    <p>Start Date: {startDate ?? "N/A"}</p>
-                    <p>Duration: {duration ?? "N/A"}</p>
-                    <p>Application Deadline: {deadline ?? "N/A"}</p>
-                    <p>Date Applied: {dateApplied ?? "N/A"}</p>
-                    <p>Link: {applicationLink ?? "N/A"}</p>
+                    <p>Start Date: {handleEmptyFieldValue(startDate)}</p>
+                    <p>Duration: {handleEmptyFieldValue(duration) }</p>
+                    <p>Application Deadline: {handleEmptyFieldValue(deadline)}</p>
+                    <p>Date Applied: {handleEmptyFieldValue(dateApplied)}</p>
+                    <p>Link: {handleEmptyFieldValue(applicationLink)}</p>
                 </div>
 
-                <div>
-                    <button onClick={() => handleRemove(id)}>Remove</button>
-                    {!disableEditing && <button onClick={ startEditing }>Edit</button>}
-                </div>
+                {
+                    !disableEditing && 
+                    <div>
+                        <button onClick={() => handleRemove(id)}>Remove</button>
+                        <button onClick={ startEditing }>Edit</button>
+                    </div>
+                }
+                
             </div>
         )
     }
