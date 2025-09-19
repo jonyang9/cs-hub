@@ -31,6 +31,8 @@ export default function JobList() {
         }
     ]) // use an initializer function later to retrieve from localStorage
 
+    
+
     function handleAddJob() {
         let id = crypto.randomUUID()
         setNewJob({
@@ -74,7 +76,7 @@ export default function JobList() {
                     <JobApplication 
                         key={job.id} 
                         job={job}
-                        handleRemove={handleRemoveJob}
+                        handleRemove={() => handleRemoveJob(job.id)}
                         handleSave={handleSaveJob} 
                         isEditing={editingId === job.id}
                         disableEditing={editingId !== null && editingId !== job.id}

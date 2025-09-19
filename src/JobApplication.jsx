@@ -27,7 +27,8 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                 {
                     border: "black solid 1px"
                 }
-            }>
+            }
+            >
                 <div>
                     <label htmlFor="company">Company*: </label>
                     <input
@@ -204,7 +205,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                 {
                     !disableEditing && 
                     <div>
-                        <button onClick={() => handleRemove(id)}>Remove</button>
+                        <button onClick={ handleRemove }>Remove</button>
                         <button onClick={ startEditing }>Edit</button>
                     </div>
                 }
