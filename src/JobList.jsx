@@ -15,6 +15,7 @@ export default function JobList() {
             deadline: "",
             applicationLink: "",
             startDate: "",
+            interviewDate: "",
             id: crypto.randomUUID()
         },
         {
@@ -27,6 +28,7 @@ export default function JobList() {
             deadline: "",
             applicationLink: "",
             startDate: "",
+            interviewDate: "",
             id: crypto.randomUUID()
         }
     ]) // use an initializer function later to retrieve from localStorage
@@ -45,6 +47,7 @@ export default function JobList() {
             dateApplied: "",
             deadline: "",
             applicationLink: "",
+            interviewDate: "",
             id: id
         })
         setEditingId(id)

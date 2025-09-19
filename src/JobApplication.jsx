@@ -6,7 +6,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
         
     const [localJob, setLocalJob] = useState(job)
     const [missingFields, setMissingFields] = useState([])
-    const { company, position, location, status, duration, startDate, dateApplied, deadline, applicationLink, id } = localJob
+    const { company, position, location, status, duration, startDate, dateApplied, deadline, applicationLink, id, interviewDate } = localJob
 
     function handleFieldChange(field, value) {
         setLocalJob( {...localJob, [field]: value} )
@@ -133,6 +133,17 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                 </div>
 
                 <div>
+                    <label htmlFor="interviewDate">Interview Date:</label>
+                    <input 
+                        type="date" 
+                        name="interviewDate" 
+                        id="interviewDate" 
+                        value={ interviewDate }
+                        onChange={(e) => handleFieldChange("interviewDate", e.target.value)}
+                    />
+                </div>
+
+                <div>
                     <label htmlFor="link">Link: </label>
                     <input 
                         type="text" 
@@ -186,7 +197,9 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                 {
                     border: "black solid 1px"
                 }
-            }>
+            }
+            
+            >
                 <div>
                     <h3>{company}</h3>
                     <span>{status}</span>
@@ -199,6 +212,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
                     <p>Duration: {handleEmptyFieldValue(duration) }</p>
                     <p>Application Deadline: {handleEmptyFieldValue(deadline)}</p>
                     <p>Date Applied: {handleEmptyFieldValue(dateApplied)}</p>
+                    <p>Interview Date: {handleEmptyFieldValue(interviewDate)}</p>
                     <p>Link: {handleEmptyFieldValue(applicationLink)}</p>
                 </div>
 
