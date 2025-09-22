@@ -27,6 +27,29 @@ export default function ProjectList() {
                 link: ".com",
                 status: "In Progress",
                 id: crypto.randomUUID()
+            },
+            {
+                name: "project 2",
+                description: "Backend",
+                langs: [
+                    {
+                        id: 1,
+                        name: "NodeJS"
+                    },
+                    {
+                        id: 4,
+                        name: "MongoDB"
+                    }
+                ],
+                tasks: [
+                    {
+                        id: 12,
+                        name: "Implement"
+                    }
+                ],
+                link: ".ca",
+                status: "Todo",
+                id: crypto.randomUUID()
             }
     ])
 
@@ -65,7 +88,7 @@ export default function ProjectList() {
 
     return (
         <div>
-            <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {projects.map((project) => (
                     <Project
                         key={project.id}

@@ -22,17 +22,18 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
     }
 
     function handleLangChange(langId, langName) {
-        newLangs = langs.map((lang) => lang.id === langId ? {...lang, name: langName} : lang)
+        const newLangs = langs.map((lang) => lang.id === langId ? {...lang, name: langName} : lang)
         setLocalProject({...localProject, langs: newLangs})
     }
 
     function handleAddLang() {
-        newLangs = [...langs, {
+        const newLangs = [...langs, {
             id: crypto.randomUUID(),
             name: ""
         }]
         setLocalProject({...localProject, langs: newLangs})
     }
+
 
     const requiredTextFields = ["name"]
 
@@ -125,7 +126,10 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
                         }
 
                         setMissingFields([])
-                        handleSave(localProject, id)
+                        const filteredLangs = localProject.langs.filter(lang => lang.name.trim() !== "")
+                        const projectToSave = { ...localProject, langs: filteredLangs }
+                        setLocalProject(projectToSave)
+                        handleSave(projectToSave, id)
                         finishEditing()
                     }}
                 >
@@ -149,24 +153,37 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
         )
     } else {
         return (
-            <div>
+            <div className="border flex flex-col">
 
-                <div>
-                    <h3>{name}</h3>
-                    <span>{status}</span>
+                <div className="flex justify-between">
+                    <h3 className="mx-6 md:mx-5 lg:mx-9">{name}</h3>
+                    <p className="mx-6 md:mx-5 lg:mx-9">{status}</p>
                 </div>
 
-                <div>
-                    <p>Description: {description}</p>
-                    <h3>Languages/Technologies</h3>
-                    <ul>{langs.map((lang) => <li key={lang.id}>{lang.name}</li>)}</ul>
-                    <h3>Tasks:</h3>
-                    <ul>{tasks.map((task) => <li key={task.id}>{task.name}</li>)}</ul>
-                    <p>GitHub Link: {link}</p>
+                <div className="flex flex-col">
+                    <p className="my-0 mx-6 md:mx-5 lg:mx-9">Description:</p>
+                    <p className="my-0 mx-6 md:mx-5 lg:mx-9">{description}</p>
                 </div>
+                
+
+                <div className="flex justify-around px-5">
+                    <div>
+                        <h3 className="mb-0">Languages/Technologies</h3>
+                        <ul className="pl-1 list-none mt-2">{langs.map((lang) => <li key={lang.id}>{"- " + lang.name}</li>)}</ul>
+                    </div>
+                    
+                    <div>
+                        <h3 className="mb-0">Tasks:</h3>
+                        <ul className="pl-1 list-none mt-2">{tasks.map((task) => <li key={task.id}>{"- " + task.name}</li>)}</ul>
+                    </div>
+                </div>
+                
+                
+                <p className="mx-6 md:mx-5 lg:mx-9">GitHub Link: {link}</p>
+                
 
                 {!disableEditing && 
-                    <div>
+                    <div className="flex justify-center gap-8 lg:gap-14">
                         <button onClick={startEditing}>Edit</button>
                         <button onClick={handleRemove}>Delete</button>
                     </div>

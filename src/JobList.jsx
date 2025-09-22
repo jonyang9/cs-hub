@@ -73,14 +73,14 @@ export default function JobList() {
     }
 
     return (
-        <div>
-            <div>
+        <div className="">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {jobs.map((job) => (
                     <JobApplication 
                         key={job.id} 
                         job={job}
                         handleRemove={() => handleRemoveJob(job.id)}
-                        handleSave={handleSaveJob} 
+                        handleSave={handleSaveJob}
                         isEditing={editingId === job.id}
                         disableEditing={editingId !== null && editingId !== job.id}
                         startEditing={() => setEditingId(job.id)}
@@ -88,6 +88,8 @@ export default function JobList() {
                     />
                 ))}
             </div>
+
+            {jobs.length === 0 && <p className="text-center">No Applications</p>}
 
             <div>
                 {newJob && <JobApplication

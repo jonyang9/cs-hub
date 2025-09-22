@@ -193,36 +193,67 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
         )
     } else {
         return (
-            <div style={
-                {
-                    border: "black solid 1px"
-                }
-            }
-            
-            >
-                <div>
-                    <h3>{company}</h3>
-                    <span>{status}</span>
-                </div>
-
-                <div>
-                    <p>Position: {position}</p>
-                    <p>Location: {location}</p>
-                    <p>Start Date: {handleEmptyFieldValue(startDate)}</p>
-                    <p>Duration: {handleEmptyFieldValue(duration) }</p>
-                    <p>Application Deadline: {handleEmptyFieldValue(deadline)}</p>
-                    <p>Date Applied: {handleEmptyFieldValue(dateApplied)}</p>
-                    <p>Interview Date: {handleEmptyFieldValue(interviewDate)}</p>
-                    <p>Link: {handleEmptyFieldValue(applicationLink)}</p>
-                </div>
-
-                {
-                    !disableEditing && 
-                    <div>
-                        <button onClick={ handleRemove }>Remove</button>
-                        <button onClick={ startEditing }>Edit</button>
+            <div className="flex flex-col rounded-2xl border border-black rounded-lg">
+                <div className="flex justify-between">
+                    <div className="flex flex-col">
+                        <h3 className="text-3xl mx-3 my-2">{company}</h3>
+                        <p className="mx-3 my-0">{status}</p>
                     </div>
-                }
+                    {
+                        !disableEditing && 
+                        <div className="flex items-center">
+                            <div className="mx-3"><button onClick={ handleRemove }>Remove</button></div>
+                            <div className="mx-3"><button onClick={ startEditing }>Edit</button></div>
+                        </div>
+                    }
+                </div>
+                
+
+                <div className="flex-3 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 px-5 py-3">
+
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Position:</p>
+                        <p className="mt-1">{position}</p>
+                    </div>
+
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Location:</p>
+                        <p className="mt-1">{location}</p>
+                    </div>
+                    
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Start Date:</p>
+                        <p className="mt-1">{handleEmptyFieldValue(startDate)}</p>
+                    </div>
+                    
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Duration:</p>
+                        <p className="mt-1">{handleEmptyFieldValue(duration) }</p>
+                    </div>
+                    
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Application Deadline:</p>
+                        <p className="mt-1">{handleEmptyFieldValue(deadline)}</p>
+                    </div>
+                    
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Date Applied:</p>
+                        <p className="mt-1">{handleEmptyFieldValue(dateApplied)}</p>
+                    </div>
+                    
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Interview Date:</p>
+                        <p className="mt-1">{handleEmptyFieldValue(interviewDate)}</p>
+                    </div>
+                    
+                    <div>
+                        <p className="mb-1 italic text-gray-600">Link:</p>
+                        <p className="mt-1"> {handleEmptyFieldValue(applicationLink)}</p>
+                    </div>
+                    
+                </div>
+
+                
                 
             </div>
         )
