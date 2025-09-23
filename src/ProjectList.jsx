@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Project from "../Project";
+import Project from "./Project";
 
 export default function ProjectList() {
     const [editingId, setEditingId] = useState(null)
@@ -101,9 +101,7 @@ export default function ProjectList() {
                         finishEditing={() => setEditingId(null)}
                     />
                 ))}
-            </div>
 
-            <div>
                 {newProject && <Project
                     project={newProject}
                     isEditing={true}
@@ -114,7 +112,7 @@ export default function ProjectList() {
             </div>
 
             <div>
-                {editingId === null && <button onClick={handleAddProject}>Add +</button>}
+                {editingId === null && <button className="" onClick={handleAddProject}>Add +</button>}
             </div>
         </div>
     )

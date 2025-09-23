@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 export default function Project({ project, handleRemove, handleSave, isEditing, disableEditing, 
     startEditing, finishEditing, handleCancelNewProject }) {
 
@@ -34,12 +34,37 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
         setLocalProject({...localProject, langs: newLangs})
     }
 
-
     const requiredTextFields = ["name"]
+
+    function handleDragEnd(result) {
+        const { source, destination } = result;
+        if (!destination) return;
+        const newTasks = Array.from(tasks);
+        const [movedTask] = newTasks.splice(source.index, 1);
+        newTasks.splice(destination.index, 0, movedTask);
+        setLocalProject({ ...localProject, tasks: newTasks });
+    }
+
+    function handleAddTask() {
+        const newTask = { id: crypto.randomUUID(), name: "" };
+        setLocalProject({ ...localProject, tasks: [...localProject.tasks, newTask] });
+    }
+
+    function handleTaskChange(taskId, value) {
+        const newTasks = localProject.tasks.map(task =>
+            task.id === taskId ? { ...task, name: value } : task
+        );
+        setLocalProject({ ...localProject, tasks: newTasks });
+    }
+
+    function handleDeleteTask(taskId) {
+        const newTasks = localProject.tasks.filter(task => task.id !== taskId);
+        setLocalProject({ ...localProject, tasks: newTasks });
+    }
 
     if (isEditing) {
         return (
-            <div>
+            <div className="border">
                 <div>
                     <label htmlFor="name">Name:</label>
                     <input 
@@ -83,7 +108,7 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
                 </div>
 
                 <div>
-                    <span>Languages/Technologies</span>
+                    <p>Languages/Technologies</p>
                     {langs.map((lang) => (
                         <input
                             key={lang.id}
@@ -96,10 +121,36 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
 
                 <div>
                     <span>Tasks:</span>
-                    {
-                        // Logic to change tasks (drag n drop)
-                    }
-                    <button>Add:</button>
+                    <DragDropContext onDragEnd={handleDragEnd}>
+                        <Droppable droppableId="tasks">
+                            {(provided) => (
+                                <div {...provided.droppableProps} ref={provided.innerRef}>
+                                    {localProject.tasks.map((task, index) => (
+                                        <Draggable key={task.id} draggableId={task.id} index={index}>
+                                            {(provided) => (
+                                                <div
+                                                    ref={provided.innerRef}
+                                                    {...provided.draggableProps}
+                                                    {...provided.dragHandleProps}
+                                                    className="flex items-center justify-between p-2 my-1 bg-gray-200"
+                                                    style={provided.draggableProps.style}
+                                                >
+                                                    <input
+                                                        value={task.name}
+                                                        onChange={(e) => handleTaskChange(task.id, e.target.value)}
+                                                        placeholder="Task name"
+                                                    />
+                                                    <button onClick={() => handleDeleteTask(task.id)}>Delete</button>
+                                                </div>
+                                            )}
+                                        </Draggable>
+                                    ))}
+                                    {provided.placeholder}
+                                </div>
+                            )}
+                        </Droppable>
+                    </DragDropContext>
+                    <button onClick={handleAddTask}>Add Task</button>
                 </div>
 
                 <div>
@@ -127,7 +178,8 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
 
                         setMissingFields([])
                         const filteredLangs = localProject.langs.filter(lang => lang.name.trim() !== "")
-                        const projectToSave = { ...localProject, langs: filteredLangs }
+                        const filteredTasks = localProject.tasks.filter(task => task.name.trim() !== "")
+                        const projectToSave = { ...localProject, langs: filteredLangs, tasks: filteredTasks }
                         setLocalProject(projectToSave)
                         handleSave(projectToSave, id)
                         finishEditing()
@@ -153,11 +205,11 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
         )
     } else {
         return (
-            <div className="border flex flex-col">
+            <div className="border flex flex-col p-6 md:p-5 lg:p-7">
 
                 <div className="flex justify-between">
-                    <h3 className="mx-6 md:mx-5 lg:mx-9">{name}</h3>
-                    <p className="mx-6 md:mx-5 lg:mx-9">{status}</p>
+                    <h3 className="mt-0">{name}</h3>
+                    <p className="mt-0">{status}</p>
                 </div>
 
                 <div className="flex flex-col">

@@ -1,6 +1,7 @@
+import Dashboard from "./dashboard"
 import JobList from "./JobList"
-import ProjectList from "./assets/ProjectList"
+import ProjectList from "./ProjectList"
 
 export default function App() {
-    return <JobList/>
+    return <Dashboard/>
 }
