@@ -73,8 +73,14 @@ export default function JobList() {
     }
 
     return (
-        <div className="">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-4 px-10">
+            <div 
+                className="grid grid-cols-1 md:grid-cols-2 gap-4 transform transition-all duration-500 ease-out
+                    opacity-0 translate-y-5"
+                style={{
+                    animation: 'fadeInUp 0.5s forwards',
+                }}
+            >
                 {jobs.map((job) => (
                     <JobApplication 
                         key={job.id} 
@@ -87,11 +93,7 @@ export default function JobList() {
                         finishEditing={() => setEditingId(null)}
                     />
                 ))}
-            </div>
 
-            {jobs.length === 0 && <p className="text-center">No Applications</p>}
-
-            <div>
                 {newJob && <JobApplication
                                 job={newJob}
                                 isEditing={true}
@@ -100,10 +102,23 @@ export default function JobList() {
                                 handleCancelNewJob={handleCancelNewJob}
                             />
                         }
-            </div>     
+            </div>
 
-            <div>
-                {editingId === null && <button onClick={handleAddJob}>Add +</button>}
+            {jobs.length === 0 && <p className="text-center">No Applications</p>}
+    
+
+            <div className="flex justify-center my-5">
+                {editingId === null && <button
+                    className="px-4 py-2 
+                                rounded-full 
+                                bg-gradient-to-r from-gray-100 to-white 
+                                shadow-md 
+                                font-semibold 
+                                hover:shadow-lg 
+                                hover:-translate-y-1 
+                                active:translate-y-1 
+                                transition-all duration-200"
+                    onClick={handleAddJob}>Add +</button>}
             </div>
             
         </div>

@@ -64,7 +64,7 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
 
     if (isEditing) {
         return (
-            <div className="border">
+            <div className="rounded-2xl border-[2px]">
                 <div>
                     <label htmlFor="name">Name:</label>
                     <input 
@@ -205,10 +205,10 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
         )
     } else {
         return (
-            <div className="border flex flex-col p-6 md:p-5 lg:p-7">
+            <div className="border flex flex-col p-6 md:p-5 lg:p-7 rounded-2xl border-[2px]">
 
                 <div className="flex justify-between">
-                    <h3 className="mt-0">{name}</h3>
+                    <h3 className="mt-0 text-3xl">{name}</h3>
                     <p className="mt-0">{status}</p>
                 </div>
 

@@ -23,11 +23,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
 
     if (isEditing) {
         return (
-            <div style={
-                {
-                    border: "black solid 1px"
-                }
-            }
+            <div className="rounded-2xl border-[2px]"
             >
                 <div>
                     <label htmlFor="company">Company*: </label>
@@ -193,7 +189,7 @@ export default function JobApplication({ job, handleRemove, handleSave, isEditin
         )
     } else {
         return (
-            <div className="flex flex-col rounded-2xl border border-black rounded-lg">
+            <div className="flex flex-col rounded-2xl border-[2px]">
                 <div className="flex justify-between">
                     <div className="flex flex-col">
                         <h3 className="text-3xl mx-3 my-2">{company}</h3>

@@ -87,8 +87,13 @@ export default function ProjectList() {
     }
 
     return (
-        <div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-15 px-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 transform transition-all duration-500 ease-out
+                    opacity-0 translate-y-5"
+                    
+                style={{
+                    animation: 'fadeInUp 0.5s forwards',
+                }}>
                 {projects.map((project) => (
                     <Project
                         key={project.id}
@@ -111,8 +116,20 @@ export default function ProjectList() {
                 />}
             </div>
 
-            <div>
-                {editingId === null && <button className="" onClick={handleAddProject}>Add +</button>}
+            {projects.length === 0 && <p className="text-center">No Projects</p>}
+
+            <div className="flex justify-center">
+                {editingId === null && <button
+                    className="px-4 py-2 
+                                rounded-full 
+                                bg-gradient-to-r from-gray-100 to-white 
+                                shadow-md 
+                                font-semibold 
+                                hover:shadow-lg 
+                                hover:-translate-y-1 
+                                active:translate-y-1 
+                                transition-all duration-200"
+                    onClick={handleAddProject}>Add +</button>}
             </div>
         </div>
     )
