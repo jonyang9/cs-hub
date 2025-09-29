@@ -64,143 +64,156 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
 
     if (isEditing) {
         return (
-            <div className="rounded-2xl border-[2px]">
-                <div>
-                    <label htmlFor="name">Name:</label>
-                    <input 
-                        style={{
-                            borderColor: missingFields.includes("name") ? "red" : "none"
-                        }}
-                        type="text"
-                        name="name"
-                        id="name"
-                        value={name}
-                        onChange={(e) => handleFieldChange("name", e.target.value)}
-                    />
-                </div>
+            <div className="rounded-2xl border-[2px] p-5 flex flex-col justify-between">
+                <div className="flex flex-col sm:flex-row">
+                    <div className="flex flex-col flex-1 justify-around">
+                        <div>
+                            <label htmlFor="name">Name:</label>
+                            <input 
+                                style={{
+                                    borderColor: missingFields.includes("name") ? "red" : "none"
+                                }}
+                                className="border-2 border-gray-400 rounded-md px-3 py-1"
+                                type="text"
+                                name="name"
+                                id="name"
+                                value={name}
+                                onChange={(e) => handleFieldChange("name", e.target.value)}
+                            />
+                        </div>
 
-                <div>
-                    <label htmlFor="description">Description:</label>
-                    <textarea 
-                        name="description" 
-                        id="description" 
-                        rows={4} 
-                        cols={50}
-                        value={description}
-                        onChange={(e) => handleFieldChange("description", e.target.value)}
-                    >
-                    </textarea>
-                </div>
+                        <div>
+                            <label htmlFor="status">Status:</label>
+                            <select 
+                                name="status" 
+                                id="status" 
+                                value={status}
+                                onChange={(e) => handleFieldChange("status", e.target.value)}
+                                className="border-2 border-gray-400 rounded-md px-3 py-1"
+                                >
+                            
+                                <option value="Todo">Todo</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
 
-                <div>
-                    <label htmlFor="status">Status:</label>
-                    <select 
-                        name="status" 
-                        id="status" 
-                        value={status}
-                        onChange={(e) => handleFieldChange("status", e.target.value)}
-                        >
+                        <div>
+                            <label htmlFor="link">GitHub Link:</label>
+                                <input 
+                                    type="text"
+                                    name="link"
+                                    id="link"
+                                    value={link}
+                                    onChange={(e) => handleFieldChange("link", e.target.value)}
+                                    className="border-2 border-gray-400 rounded-md px-3 py-1"
+                                />
+                        </div>
+                    </div>
                     
-                        <option value="Todo">Todo</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
-                    </select>
+                    <div className="flex-1">
+                        <label htmlFor="description">Description:</label>
+                        <textarea 
+                            name="description" 
+                            id="description" 
+                            rows={4} 
+                            cols={50}
+                            value={description}
+                            onChange={(e) => handleFieldChange("description", e.target.value)}
+                            className="w-64 h-16 border-2 border-gray-400 rounded-md px-3 py-1"
+                        >
+                        </textarea>
+                    </div>
                 </div>
+                
+                <div className="flex flex-col sm:flex-row">
+                    <div className="flex-1">
+                        <p>Languages/Technologies</p>
+                        {langs.map((lang) => (
+                            <input
+                                key={lang.id}
+                                value={lang.name}
+                                onChange={(e) => handleLangChange(lang.id, e.target.value)}
+                                className="border-2 border-gray-400 rounded-md px-3 py-1"
+                            />
+                        ))}
+                        <button onClick={handleAddLang}>Add:</button>
+                    </div>
 
-                <div>
-                    <p>Languages/Technologies</p>
-                    {langs.map((lang) => (
-                        <input
-                            key={lang.id}
-                            value={lang.name}
-                            onChange={(e) => handleLangChange(lang.id, e.target.value)}
-                        />
-                    ))}
-                    <button onClick={handleAddLang}>Add:</button>
+                    <div className="flex-1">
+                        <p>Tasks: <span className="italic text-gray-600">(drag & drop)</span></p>
+                        <DragDropContext onDragEnd={handleDragEnd}>
+                            <Droppable droppableId="tasks">
+                                {(provided) => (
+                                    <div {...provided.droppableProps} ref={provided.innerRef}>
+                                        {localProject.tasks.map((task, index) => (
+                                            <Draggable key={task.id} draggableId={task.id} index={index}>
+                                                {(provided) => (
+                                                    <div
+                                                        ref={provided.innerRef}
+                                                        {...provided.draggableProps}
+                                                        {...provided.dragHandleProps}
+                                                        className="flex items-center justify-between p-2 my-1 bg-gray-200"
+                                                        style={provided.draggableProps.style}
+                                                    >
+                                                        <input
+                                                            value={task.name}
+                                                            onChange={(e) => handleTaskChange(task.id, e.target.value)}
+                                                            placeholder="Task name"
+                                                        />
+                                                        <button onClick={() => handleDeleteTask(task.id)}>Delete</button>
+                                                    </div>
+                                                )}
+                                            </Draggable>
+                                        ))}
+                                        {provided.placeholder}
+                                    </div>
+                                )}
+                            </Droppable>
+                        </DragDropContext>
+                        <button onClick={handleAddTask}>Add Task</button>
+                    </div>
                 </div>
+                
+                <div className="flex justify-center gap-7">
+                    <button
+                        onClick={() => {
+                            let missing = []
+                            for (const field of requiredTextFields) {
+                                if (!localProject[field].trim())
+                                    missing.push(field)
+                            }
+                            if (missing.length > 0) {
+                                setMissingFields(missing)
+                                return
+                            }
 
-                <div>
-                    <span>Tasks:</span>
-                    <DragDropContext onDragEnd={handleDragEnd}>
-                        <Droppable droppableId="tasks">
-                            {(provided) => (
-                                <div {...provided.droppableProps} ref={provided.innerRef}>
-                                    {localProject.tasks.map((task, index) => (
-                                        <Draggable key={task.id} draggableId={task.id} index={index}>
-                                            {(provided) => (
-                                                <div
-                                                    ref={provided.innerRef}
-                                                    {...provided.draggableProps}
-                                                    {...provided.dragHandleProps}
-                                                    className="flex items-center justify-between p-2 my-1 bg-gray-200"
-                                                    style={provided.draggableProps.style}
-                                                >
-                                                    <input
-                                                        value={task.name}
-                                                        onChange={(e) => handleTaskChange(task.id, e.target.value)}
-                                                        placeholder="Task name"
-                                                    />
-                                                    <button onClick={() => handleDeleteTask(task.id)}>Delete</button>
-                                                </div>
-                                            )}
-                                        </Draggable>
-                                    ))}
-                                    {provided.placeholder}
-                                </div>
-                            )}
-                        </Droppable>
-                    </DragDropContext>
-                    <button onClick={handleAddTask}>Add Task</button>
-                </div>
-
-                <div>
-                    <label htmlFor="link">GitHub Link:</label>
-                    <input 
-                        type="text"
-                        name="link"
-                        id="link"
-                        value={link}
-                        onChange={(e) => handleFieldChange("link", e.target.value)}
-                    />
-                </div>
-
-                <button
-                    onClick={() => {
-                        let missing = []
-                        for (const field of requiredTextFields) {
-                            if (!localProject[field].trim())
-                                missing.push(field)
-                        }
-                        if (missing.length > 0) {
-                            setMissingFields(missing)
-                            return
-                        }
-
-                        setMissingFields([])
-                        const filteredLangs = localProject.langs.filter(lang => lang.name.trim() !== "")
-                        const filteredTasks = localProject.tasks.filter(task => task.name.trim() !== "")
-                        const projectToSave = { ...localProject, langs: filteredLangs, tasks: filteredTasks }
-                        setLocalProject(projectToSave)
-                        handleSave(projectToSave, id)
-                        finishEditing()
-                    }}
-                >
-                    Save
-                </button>
-
-                <button
-                    onClick={() => {
-                        if (handleCancelNewProject) {
-                            handleCancelNewProject()
-                        } else {
-                            setLocalProject(project)
+                            setMissingFields([])
+                            const filteredLangs = localProject.langs.filter(lang => lang.name.trim() !== "")
+                            const filteredTasks = localProject.tasks.filter(task => task.name.trim() !== "")
+                            const projectToSave = { ...localProject, langs: filteredLangs, tasks: filteredTasks }
+                            setLocalProject(projectToSave)
+                            handleSave(projectToSave, id)
                             finishEditing()
-                        }
-                    }}
-                >
-                    Cancel
-                </button>
+                        }}
+                    >
+                        Save
+                    </button>
 
+                    <button
+                        onClick={() => {
+                            if (handleCancelNewProject) {
+                                handleCancelNewProject()
+                            } else {
+                                setLocalProject(project)
+                                finishEditing()
+                            }
+                        }}
+                    >
+                        Cancel
+                    </button>
+                </div>
+            
             </div>
         )
     } else {
@@ -220,7 +233,7 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
 
                 <div className="flex justify-around px-5">
                     <div>
-                        <h3 className="mb-0">Languages/Technologies</h3>
+                        <h3 className="mb-0">Languages/ Technologies</h3>
                         <ul className="pl-1 list-none mt-2">{langs.map((lang) => <li key={lang.id}>{"- " + lang.name}</li>)}</ul>
                     </div>
                     
@@ -236,8 +249,29 @@ export default function Project({ project, handleRemove, handleSave, isEditing, 
 
                 {!disableEditing && 
                     <div className="flex justify-center gap-8 lg:gap-14">
-                        <button onClick={startEditing}>Edit</button>
-                        <button onClick={handleRemove}>Delete</button>
+                        <button 
+                            onClick={startEditing} 
+                            className="px-4 py-2 
+                                        rounded-full 
+                                        bg-gradient-to-r from-gray-100 to-white 
+                                        shadow-md 
+                                        font-semibold 
+                                        hover:shadow-lg 
+                                        hover:-translate-y-1 
+                                        active:translate-y-1 
+                                        transition-all duration-200">Edit
+                        </button>
+                        <button 
+                            onClick={handleRemove}
+                            className="px-4 py-2 
+                                        rounded-full 
+                                        bg-gradient-to-r from-gray-100 to-white 
+                                        shadow-md 
+                                        font-semibold 
+                                        hover:shadow-lg 
+                                        hover:-translate-y-1 
+                                        active:translate-y-1 
+                                        transition-all duration-200">Delete</button>
                     </div>
                 }
 
